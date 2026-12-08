@@ -1542,3 +1542,33 @@ body{background:#090b0e!important;color:var(--ivy-copy)!important;overflow-x:hid
 @media(max-width:620px){.ivy-workspace{width:calc(100% - 38px);padding:78px 0}.pw-folder-grid,.pw-file-grid{grid-template-columns:1fr;gap:15px}.pw-folder-card{padding:17px}.pw-folder-3d{height:150px}.pw-open-heading{flex-direction:column}.pw-close-folder{align-self:flex-start}.pw-toolbar{font-size:9px}.pw-detail-modal{padding:19px;max-height:90vh}.pw-detail-preview .pw-art{min-height:210px}}
 @media(hover:none){.pw-folder-card:hover,.pw-file-card:hover{transform:none}.pw-folder-card{animation:none}}
 @media(prefers-reduced-motion:reduce){.ivy-section,.ivy-experience,.ivy-tools,.ivy-contact{opacity:1;transform:none;transition:none}.pw-folder-card,.pw-file-card,.pw-open-folder,.pw-modal-backdrop,.pw-detail-modal{animation:none!important}.pw-folder-card,.pw-file-card,.pw-close-folder,.pw-modal-close{transition:none!important}}
+
+
+/* Client discovery cards — dimensional glass and animated depth */
+.ivy-client-discovery{position:relative;isolation:isolate;perspective:1500px}
+.ivy-client-discovery:before{content:"";position:absolute;z-index:-1;top:8%;right:-12%;width:52%;height:70%;background:radial-gradient(ellipse,#ef91872b 0%,#ef918710 36%,transparent 72%);filter:blur(32px);pointer-events:none;animation:ivyDiscoveryGlow 9s ease-in-out infinite alternate}
+.ivy-client-discovery .ivy-section-heading{position:relative;transform-style:preserve-3d}
+.ivy-client-discovery .ivy-section-heading h2{text-shadow:0 8px 35px #ef91871c}
+.ivy-client-discovery .ivy-discovery-grid{perspective:1400px;transform-style:preserve-3d;gap:22px!important}
+.ivy-client-discovery .ivy-discovery-card{position:relative;isolation:isolate;overflow:hidden;min-height:300px;padding:30px 28px!important;border:1px solid #ffffff25!important;border-radius:22px!important;background:linear-gradient(145deg,#303741 0%,#1c222b 42%,#11151b 100%)!important;box-shadow:0 28px 55px #0009,inset 0 1px #ffffff30,inset 0 -1px #0008!important;transform:translateZ(0) rotateX(0) rotateY(0);transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.75,.2,1),box-shadow .6s,border-color .5s,background .5s!important;animation:ivyDiscoveryFloat 8s ease-in-out infinite;animation-delay:calc(var(--discovery-index,0)*-.8s)}
+.ivy-client-discovery .ivy-discovery-card:nth-child(2){animation-delay:-1.6s}
+.ivy-client-discovery .ivy-discovery-card:nth-child(3){animation-delay:-3.2s}
+.ivy-client-discovery .ivy-discovery-card:nth-child(4){animation-delay:-4.8s}
+.ivy-client-discovery .ivy-discovery-card:nth-child(5){animation-delay:-6.4s}
+.ivy-client-discovery .ivy-discovery-card:before{content:"";position:absolute;z-index:-1;inset:-1px;background:linear-gradient(115deg,transparent 15%,#ffffff13 32%,transparent 48%,#ef91871b 72%,transparent 88%);background-size:220% 100%;opacity:.48;transform:translateZ(1px);animation:ivyDiscoverySheen 8s ease-in-out infinite}
+.ivy-client-discovery .ivy-discovery-card:after{content:"";position:absolute;z-index:-1;right:-48px;bottom:-75px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#ef91872a,transparent 70%);filter:blur(8px);transition:transform .65s,opacity .65s;opacity:.6}
+.ivy-client-discovery .ivy-discovery-card:hover{z-index:2;transform:translateY(-15px) rotateX(5deg) rotateY(-4deg) scale(1.025)!important;border-color:#ef9187a6!important;box-shadow:0 42px 85px #000c,0 0 38px #ef91872c,inset 0 1px #ffffff45!important}
+.ivy-client-discovery .ivy-discovery-card:hover:after{transform:translate(-25px,-22px) scale(1.35);opacity:1}
+.ivy-client-discovery .ivy-discovery-card .ivy-service-top{position:relative;transform:translateZ(32px);font-size:12px;letter-spacing:.18em}
+.ivy-client-discovery .ivy-discovery-card .ivy-service-arrow{font-size:25px;transition:transform .4s,text-shadow .4s}
+.ivy-client-discovery .ivy-discovery-card:hover .ivy-service-arrow{transform:translate(5px,-5px);text-shadow:0 0 18px #ef9187}
+.ivy-client-discovery .ivy-discovery-card h3{position:relative;max-width:360px;margin-top:48px!important;transform:translateZ(28px);font-size:clamp(23px,2.2vw,31px)!important;line-height:1.16!important;letter-spacing:-.04em}
+.ivy-client-discovery .ivy-discovery-card p{position:relative;transform:translateZ(18px);font-size:15px!important;line-height:1.8!important}
+.ivy-client-discovery .ivy-discovery-card:nth-child(2n){background:linear-gradient(145deg,#343944 0%,#202630 42%,#13171d 100%)!important}
+.ivy-client-discovery .ivy-discovery-card:nth-child(3n){background:linear-gradient(145deg,#3a3438 0%,#242329 45%,#14151a 100%)!important}
+@keyframes ivyDiscoveryFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes ivyDiscoverySheen{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+@keyframes ivyDiscoveryGlow{0%{opacity:.55;transform:translate3d(0,0,0) scale(.9)}100%{opacity:1;transform:translate3d(-20px,12px,0) scale(1.12)}}
+@media(max-width:700px){.ivy-client-discovery .ivy-discovery-card{min-height:250px;padding:24px 21px!important}.ivy-client-discovery .ivy-discovery-card h3{margin-top:34px!important}}
+@media(hover:none){.ivy-client-discovery .ivy-discovery-card{animation:none}.ivy-client-discovery .ivy-discovery-card:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.ivy-client-discovery:before,.ivy-client-discovery .ivy-discovery-card,.ivy-client-discovery .ivy-discovery-card:before{animation:none!important}.ivy-client-discovery .ivy-discovery-card{transition:none!important}}
