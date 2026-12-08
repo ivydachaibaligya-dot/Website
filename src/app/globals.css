@@ -1599,3 +1599,31 @@ body{background:#090b0e!important;color:var(--ivy-copy)!important;overflow-x:hid
 @media(max-width:650px){.ivy-discovery-grid{grid-template-columns:1fr;gap:17px;margin-top:30px}.ivy-discovery-card,.ivy-discovery-card:nth-child(5){grid-column:1;max-width:none;min-height:0}.ivy-discovery-card-inner{min-height:260px;padding:23px 22px}.ivy-discovery-copy{padding-top:28px}.ivy-discovery-copy h3{font-size:27px}.ivy-discovery-copy p{font-size:14px;line-height:1.75}}
 @media(hover:none){.ivy-discovery-card{opacity:1;animation:none;transform:none}.ivy-discovery-card:before{opacity:.45}}
 @media(prefers-reduced-motion:reduce){.ivy-discovery-card{opacity:1;animation:none;transition:none}.ivy-discovery-card:after{display:none}}
+
+
+/* Compact 3-column client discovery layout */
+.ivy-client-discovery{width:min(1240px,calc(100% - 64px));margin-inline:auto}
+.ivy-client-discovery .ivy-discovery-grid{width:100%;max-width:1160px;margin:42px auto 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;align-items:stretch}
+.ivy-client-discovery .ivy-discovery-card{grid-column:span 2;width:100%;max-width:450px;min-width:0;min-height:260px;height:260px;justify-self:stretch;border-radius:25px}
+.ivy-client-discovery .ivy-discovery-card:nth-child(4){grid-column:2/span 2}
+.ivy-client-discovery .ivy-discovery-card:nth-child(5){grid-column:4/span 2}
+.ivy-client-discovery .ivy-discovery-card-inner{height:258px;min-height:258px;padding:22px 23px;border-radius:24px}
+.ivy-client-discovery .ivy-discovery-copy{padding-top:18px}
+.ivy-client-discovery .ivy-discovery-copy h3{font-size:clamp(21px,1.85vw,26px);line-height:1.15;margin-bottom:12px}
+.ivy-client-discovery .ivy-discovery-copy p{font-size:13px;line-height:1.65}
+.ivy-client-discovery .ivy-discovery-arrow{width:33px;height:33px;font-size:18px}
+@media(max-width:1000px){
+ .ivy-client-discovery{width:calc(100% - 48px)}
+ .ivy-client-discovery .ivy-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:850px;gap:20px}
+ .ivy-client-discovery .ivy-discovery-card,.ivy-client-discovery .ivy-discovery-card:nth-child(4),.ivy-client-discovery .ivy-discovery-card:nth-child(5){grid-column:auto;max-width:450px;justify-self:stretch}
+ .ivy-client-discovery .ivy-discovery-card:nth-child(5){grid-column:1/-1;justify-self:center;width:calc(50% - 10px)}
+}
+@media(max-width:650px){
+ .ivy-client-discovery{width:calc(100% - 38px)}
+ .ivy-client-discovery .ivy-discovery-grid{grid-template-columns:minmax(0,1fr);max-width:450px;gap:16px;margin-top:30px}
+ .ivy-client-discovery .ivy-discovery-card,.ivy-client-discovery .ivy-discovery-card:nth-child(4),.ivy-client-discovery .ivy-discovery-card:nth-child(5){grid-column:1;width:100%;max-width:450px;height:auto;min-height:240px}
+ .ivy-client-discovery .ivy-discovery-card-inner{height:auto;min-height:238px;padding:22px}
+ .ivy-client-discovery .ivy-discovery-copy{padding-top:24px}
+ .ivy-client-discovery .ivy-discovery-copy h3{font-size:25px}
+ .ivy-client-discovery .ivy-discovery-copy p{font-size:14px;line-height:1.7}
+}
