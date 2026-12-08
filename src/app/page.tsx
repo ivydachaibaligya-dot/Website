@@ -332,33 +332,33 @@ export default function Home() {
       </section>
 
 
-      <section className="ivy-section ivy-services" id="faq">
+      <section className="ivy-section ivy-services ivy-client-discovery" id="faq">
         <div className="ivy-section-heading">
           <div><div className="ivy-section-kicker">06 — LET&apos;S GET TO KNOW YOUR BUSINESS</div><h2>Good to know<br /><em>before we connect.</em></h2></div>
           <p>A few questions to help me understand your business, your workflow, and where you could use an extra pair of hands.</p>
         </div>
-        <div className="ivy-service-grid">
-          <article className="ivy-service-card">
+        <div className="ivy-service-grid ivy-discovery-grid">
+          <article className="ivy-service-card ivy-discovery-card">
             <div className="ivy-service-top"><span>01</span><span className="ivy-service-arrow">↗</span></div>
             <h3>What industry is your business in?</h3>
             <p>Tell me what field you work in and what kind of products or services your company provides.</p>
           </article>
-          <article className="ivy-service-card">
+          <article className="ivy-service-card ivy-discovery-card">
             <div className="ivy-service-top"><span>02</span><span className="ivy-service-arrow">↗</span></div>
             <h3>Tell me about your business.</h3>
             <p>What does your team do, who do you serve, and what would be helpful for me to know about how your business operates?</p>
           </article>
-          <article className="ivy-service-card">
+          <article className="ivy-service-card ivy-discovery-card">
             <div className="ivy-service-top"><span>03</span><span className="ivy-service-arrow">↗</span></div>
             <h3>How can I help your team?</h3>
             <p>Which tasks take up too much of your time, or where would you like more support? Feel free to share the challenges you want to solve.</p>
           </article>
-          <article className="ivy-service-card">
+          <article className="ivy-service-card ivy-discovery-card">
             <div className="ivy-service-top"><span>04</span><span className="ivy-service-arrow">↗</span></div>
             <h3>What tools do you currently use?</h3>
             <p>Let me know which apps, platforms, or systems your team uses to manage projects, customers, communication, and daily operations.</p>
           </article>
-          <article className="ivy-service-card">
+          <article className="ivy-service-card ivy-discovery-card">
             <div className="ivy-service-top"><span>05</span><span className="ivy-service-arrow">↗</span></div>
             <h3>What kind of support are you looking for?</h3>
             <p>Are you looking for ongoing assistance, help with a specific project, or someone to take care of recurring tasks? Tell me what you have in mind.</p>
