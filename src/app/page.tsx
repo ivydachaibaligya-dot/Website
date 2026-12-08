@@ -334,34 +334,34 @@ export default function Home() {
 
       <section className="ivy-section ivy-services" id="faq">
         <div className="ivy-section-heading">
-          <div><div className="ivy-section-kicker">06 — COMMON QUESTIONS</div><h2>Good to know<br /><em>before we connect.</em></h2></div>
-          <p>A few details about my virtual assistance, roofing operations, and remote support experience.</p>
+          <div><div className="ivy-section-kicker">06 — LET&apos;S GET TO KNOW YOUR BUSINESS</div><h2>Good to know<br /><em>before we connect.</em></h2></div>
+          <p>A few questions to help me understand your business, your workflow, and where you could use an extra pair of hands.</p>
         </div>
         <div className="ivy-service-grid">
           <article className="ivy-service-card">
             <div className="ivy-service-top"><span>01</span><span className="ivy-service-arrow">↗</span></div>
-            <h3>What services do you provide?</h3>
-            <p>I provide administrative and executive support, roofing and construction operations assistance, CRM and business operations support, website development and management, and lead generation and content support.</p>
+            <h3>What industry is your business in?</h3>
+            <p>Tell me what field you work in and what kind of products or services your company provides.</p>
           </article>
           <article className="ivy-service-card">
             <div className="ivy-service-top"><span>02</span><span className="ivy-service-arrow">↗</span></div>
-            <h3>Can you support U.S. roofing businesses?</h3>
-            <p>My experience includes supporting U.S. roofing and home-service operations with Roofr measurements, estimates and proposals, job photos and project documents, insurance-claim documentation support, material-order coordination, crew dispatching, and schedule updates.</p>
+            <h3>Tell me about your business.</h3>
+            <p>What does your team do, who do you serve, and what would be helpful for me to know about how your business operates?</p>
           </article>
           <article className="ivy-service-card">
             <div className="ivy-service-top"><span>03</span><span className="ivy-service-arrow">↗</span></div>
-            <h3>Where are you based?</h3>
-            <p>I am based in the Philippines and provide remote administrative, website, CRM, and operations support to businesses.</p>
+            <h3>How can I help your team?</h3>
+            <p>Which tasks take up too much of your time, or where would you like more support? Feel free to share the challenges you want to solve.</p>
           </article>
           <article className="ivy-service-card">
             <div className="ivy-service-top"><span>04</span><span className="ivy-service-arrow">↗</span></div>
-            <h3>What tools do you work with?</h3>
-            <p>My tools include Google Workspace, GoHighLevel, Roofr, Zuper, CompanyCam, Trello, Zapier, QuickBooks, Canva, Apollo, Wix, Vercel, and GitHub.</p>
+            <h3>What tools do you currently use?</h3>
+            <p>Let me know which apps, platforms, or systems your team uses to manage projects, customers, communication, and daily operations.</p>
           </article>
           <article className="ivy-service-card">
             <div className="ivy-service-top"><span>05</span><span className="ivy-service-arrow">↗</span></div>
-            <h3>How can we discuss a project?</h3>
-            <p>Email me with a little information about your business, the tasks you need help with, and your preferred next step. I can review your inquiry and respond with more information.</p>
+            <h3>What kind of support are you looking for?</h3>
+            <p>Are you looking for ongoing assistance, help with a specific project, or someone to take care of recurring tasks? Tell me what you have in mind.</p>
           </article>
         </div>
       </section>
