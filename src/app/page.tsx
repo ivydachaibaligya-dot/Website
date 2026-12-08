@@ -4,6 +4,7 @@ import Image from "next/image";
 import ReceptionistChat from "@/components/receptionist-chat";
 import ClientTestimonials from "@/components/client-testimonials";
 import ClientServices from "@/components/client-services";
+import ProjectWorkspace from "@/components/project-workspace";
 
 export const metadata: Metadata = {
   title: "Philippines-Based Virtual Assistant | Roofing & Business Support | Ivy Embone",
@@ -321,20 +322,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="ivy-section ivy-work" id="work">
-        <div className="ivy-section-heading">
-          <div><div className="ivy-section-kicker">05 — FEATURED WORK</div><h2>A closer look at<br /><em>the details.</em></h2></div>
-          <p>A snapshot of the kinds of work I support. Client information is kept private, so these are service examples rather than confidential project files.</p>
-        </div>
-        <div className="ivy-project-grid">
-          {projects.map((project) => (
-            <article className="ivy-project-card" key={project.title}>
-              <div className={project.visual}>{project.image ? <Image src={project.image} alt="Roofr DIY roof measurement report showing roof dimensions and square footage" width={952} height={938} /> : <><span>{project.mark.split("\n").map((line) => <i key={line}>{line}</i>)}</span><b>✳</b></>}</div>
-              <div className="ivy-project-info"><span>{project.label}</span><h3>{project.title}</h3><p>{project.text}</p></div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <ProjectWorkspace />
 
       <section className="ivy-tools">
         <div className="ivy-section ivy-tools-inner">
