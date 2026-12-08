@@ -1859,7 +1859,9 @@ body::before {
   }
 }
 
-/* ===== STRONGER 3D TILT (more visible) ===== */
+
+
+/* ===== PREMIUM CLEAN 3D ===== */
 .ivy-discovery-card,
 .ivy-art-card,
 .ivy-art-card-main,
@@ -1867,8 +1869,10 @@ body::before {
 .ivy-service-card,
 .ivy-project-card,
 .ivy-testimonial-card {
-  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.45s ease !important;
-  transform-style: preserve-3d !important;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;
 }
 
 .ivy-discovery-card:hover,
@@ -1878,6 +1882,5 @@ body::before {
 .ivy-service-card:hover,
 .ivy-project-card:hover,
 .ivy-testimonial-card:hover {
-  transform: translateY(-18px) rotateX(8deg) rotateY(-6deg) scale(1.04) !important;
-  box-shadow: 0 40px 80px rgba(36, 36, 36, 0.22), 0 0 40px rgba(235, 119, 119, 0.2) !important;
+  box-shadow: 0 22px 50px rgba(36, 36, 36, 0.12);
 }
