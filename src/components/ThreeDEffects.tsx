@@ -4,18 +4,18 @@ import { useEffect } from 'react';
 
 export default function ThreeDEffects() {
   useEffect(() => {
-    const cards = document.querySelectorAll(
-      '.ivy-service-card, .ivy-project-card, .ivy-testimonial-card, .ivy-discovery-card, .card-premium, .ivy-art-card'
-    );
+    const selector = '.ivy-discovery-card, .ivy-art-card, .ivy-art-card-main, .pw-folder-card, .ivy-service-card, .ivy-project-card, .ivy-testimonial-card';
+    const cards = document.querySelectorAll(selector);
 
     const handleMove = (e: MouseEvent) => {
       cards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
+        const el = card as HTMLElement;
+        const rect = el.getBoundingClientRect();
         const x = e.clientX - rect.left - rect.width / 2;
         const y = e.clientY - rect.top - rect.height / 2;
-        const rotateY = (x / rect.width) * 12;
-        const rotateX = -(y / rect.height) * 12;
-        (card as HTMLElement).style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+        const rotateY = (x / rect.width) * 18;
+        const rotateX = -(y / rect.height) * 18;
+        el.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px) scale(1.03)`;
       });
     };
 
