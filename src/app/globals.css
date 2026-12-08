@@ -1790,3 +1790,11 @@ body{background:#090b0e!important;color:var(--ivy-copy)!important;overflow-x:hid
     transform: none;
   }
 }
+
+/* FORCE CHARCOAL TO WHITE - highest priority */
+body, .ivy-site, .ivy-hero, .ivy-section, .ivy-about, .ivy-experience {
+  color: #FFFFFF !important;
+}
+.ivy-section h2, .ivy-experience-heading h2, .ivy-hero h1, h1, h2, h3 {
+  color: #FFFFFF !important;
+}
