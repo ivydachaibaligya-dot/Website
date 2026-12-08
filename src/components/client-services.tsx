@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Service = {
   number: string;
@@ -38,11 +38,29 @@ function ServiceTags({ tags }: { tags: string[] }) {
 
 export default function ClientServices({ services }: { services: Service[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const active = services[activeIndex];
+
+  useEffect(() => {
+    if (isPaused || services.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const interval = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % services.length);
+    }, 6000);
+
+    return () => window.clearInterval(interval);
+  }, [isPaused, services.length]);
+
+  if (!active) return null;
 
   return (
     <div className="ivy-service-orbit" aria-label="Explore my services">
-      <div className="ivy-orbit-stage">
+      <div
+        className={`ivy-orbit-stage${isPaused ? " is-paused" : ""}`}
+        onPointerEnter={() => setIsPaused(true)}
+        onPointerLeave={() => setIsPaused(false)}
+      >
         <div className="ivy-orbit-ring ivy-orbit-ring-outer" />
         <div className="ivy-orbit-ring ivy-orbit-ring-inner" />
         <div className="ivy-orbit-sweep" />
@@ -54,31 +72,32 @@ export default function ClientServices({ services }: { services: Service[] }) {
         </div>
 
         {services.map((service, index) => (
-          <button
-            className={`ivy-orbit-node ivy-orbit-node-${index + 1}${activeIndex === index ? " is-active" : ""}`}
-            key={service.number}
-            type="button"
-            onClick={() => setActiveIndex(index)}
-            aria-pressed={activeIndex === index}
-            aria-label={`Show ${service.title}`}
-          >
-            <span className="ivy-orbit-node-number">{service.number}</span>
-            <span className="ivy-orbit-node-title">{service.number === "06" ? "Monthly Social Media" : service.title}</span>
-            <span className="ivy-orbit-node-indicator">{activeIndex === index ? "SELECTED" : "EXPLORE"} <b>↗</b></span>
-          </button>
+          <div className={`ivy-orbit-position ivy-orbit-position-${index}`} key={service.number}>
+            <button
+              className={`ivy-orbit-node${activeIndex === index ? " is-active" : ""}`}
+              type="button"
+              onClick={() => setActiveIndex(index)}
+              aria-pressed={activeIndex === index}
+              aria-label={`Show ${service.title}`}
+            >
+              <span className="ivy-orbit-node-number">{service.number}</span>
+              <span className="ivy-orbit-node-title">{service.number === "06" ? "Monthly Social Media" : service.title}</span>
+              <span className="ivy-orbit-node-indicator">{activeIndex === index ? "SELECTED" : "EXPLORE"} <b>↗</b></span>
+            </button>
+          </div>
         ))}
       </div>
 
       <div className="ivy-orbit-detail" aria-live="polite">
         <div className="ivy-orbit-detail-heading">
-          <span>0{activeIndex + 1} / 06 — SERVICE SPOTLIGHT</span>
+          <span>{active.number} / 06 — SERVICE SPOTLIGHT</span>
           <h3>{active.title}</h3>
         </div>
         <p>{active.description}</p>
         <ServiceTags tags={active.tags} />
         {active.number === "06" && <div className="ivy-orbit-package-price">$399 <span>/ month</span></div>}
         <div className="ivy-orbit-detail-controls">
-          <span>Select a glowing point to explore each service</span>
+          <span>Pause on a service or select a glowing point to explore</span>
           <div>
             <button type="button" aria-label="Previous service" onClick={() => setActiveIndex((activeIndex + services.length - 1) % services.length)}>←</button>
             <button type="button" aria-label="Next service" onClick={() => setActiveIndex((activeIndex + 1) % services.length)}>→</button>
