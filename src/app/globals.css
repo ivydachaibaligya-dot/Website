@@ -1141,3 +1141,53 @@ body,.ivy-site{background:#F8F5F0;color:#242424}
 .ivy-experience .ivy-timeline-main strong { color:#f0c8bc !important; }
 .ivy-experience .ivy-timeline-main p { color:#e0d4cc !important; }
 .ivy-experience .ivy-timeline-item:hover { background:linear-gradient(90deg,#ffffff12,transparent) !important; }
+
+/* Interactive 3D orbit replacing the static service-card grid */
+.ivy-service-orbit{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);align-items:center;gap:clamp(24px,4vw,64px);margin-top:25px}
+.ivy-orbit-stage{position:relative;width:100%;max-width:690px;aspect-ratio:1/1;margin:0 auto;perspective:1200px;isolation:isolate}
+.ivy-orbit-ring{position:absolute;inset:8%;border:1px solid rgba(195,119,112,.35);border-radius:50%;pointer-events:none;box-shadow:0 0 35px rgba(235,119,119,.08),inset 0 0 35px rgba(235,119,119,.05)}
+.ivy-orbit-ring-outer{inset:5%;border-style:dashed;border-color:rgba(195,119,112,.42);animation:ivyOrbitSpin 48s linear infinite}
+.ivy-orbit-ring-outer:before,.ivy-orbit-ring-outer:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#EB7777;box-shadow:0 0 18px #eb7777,0 0 35px #eb777788}
+.ivy-orbit-ring-outer:before{top:13%;left:12%}.ivy-orbit-ring-outer:after{bottom:13%;right:12%;width:8px;height:8px;background:#D9C8B8;box-shadow:0 0 18px #d9c8b8}
+.ivy-orbit-ring-inner{inset:20%;border-color:rgba(217,200,184,.38);border-style:dotted;animation:ivyOrbitSpin 34s linear infinite reverse}
+.ivy-orbit-sweep{position:absolute;inset:5%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,rgba(235,119,119,.17) 82%,transparent 92%);mask:radial-gradient(circle,transparent 61%,#000 62%,#000 63%,transparent 64%);animation:ivyOrbitSpin 12s linear infinite;pointer-events:none}
+.ivy-orbit-core{position:absolute;left:50%;top:50%;width:42%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(circle at 35% 25%,#55413c,#292321 68%,#171515);border:1px solid rgba(255,255,255,.35);box-shadow:0 0 0 9px rgba(235,119,119,.055),0 0 0 18px rgba(217,200,184,.04),0 24px 60px #30221f42,inset 0 2px 10px #ffffff26,inset 0 -18px 35px #0007;z-index:2;overflow:hidden}
+.ivy-orbit-core:before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(235,119,119,.36);pointer-events:none}
+.ivy-orbit-core-kicker{font-size:9px;letter-spacing:.2em;color:#f0aaa0;position:relative;z-index:1}
+.ivy-orbit-core strong{font:clamp(18px,2.3vw,29px)/1.08 Georgia,serif;color:#fff8f2;margin:13px 0;position:relative;z-index:1}
+.ivy-orbit-core strong em{color:#ef9991;font-weight:400}
+.ivy-orbit-core-caption{font-size:10px;color:#d9c8b8;position:relative;z-index:1}
+.ivy-orbit-core-glow{position:absolute;width:70%;height:35%;top:-14%;left:15%;border-radius:50%;background:#eb77772e;filter:blur(25px)}
+.ivy-orbit-node{position:absolute;width:clamp(145px,23%,190px);min-height:108px;padding:15px 16px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:7px;border-radius:16px;border:1px solid rgba(255,255,255,.75);background:linear-gradient(145deg,rgba(255,253,249,.98),rgba(232,216,204,.96));color:#302925;box-shadow:0 13px 28px rgba(53,38,31,.13),inset 0 1px 0 #fff;cursor:pointer;z-index:3;transition:transform .35s,box-shadow .35s,border-color .35s,background .35s;animation:ivyNodePulse 12s ease-in-out infinite;animation-delay:calc(var(--orbit-index,0)*-2s)}
+.ivy-orbit-node:hover,.ivy-orbit-node.is-active{transform:translateY(-5px) scale(1.055);border-color:#EB7777;background:linear-gradient(145deg,#fffefa,#f9e2dc);box-shadow:0 0 0 3px rgba(235,119,119,.17),0 18px 38px rgba(100,55,48,.22),0 0 28px rgba(235,119,119,.2),inset 0 1px #fff;animation:none}
+.ivy-orbit-node-1{top:7%;left:50%;transform:translateX(-50%);--orbit-index:0}
+.ivy-orbit-node-1:hover,.ivy-orbit-node-1.is-active{transform:translateX(-50%) translateY(-5px) scale(1.055)}
+.ivy-orbit-node-2{top:27%;right:2%;--orbit-index:1}
+.ivy-orbit-node-3{bottom:15%;right:2%;--orbit-index:2}
+.ivy-orbit-node-4{bottom:7%;left:50%;transform:translateX(-50%);--orbit-index:3}
+.ivy-orbit-node-4:hover,.ivy-orbit-node-4.is-active{transform:translateX(-50%) translateY(-5px) scale(1.055)}
+.ivy-orbit-node-5{bottom:15%;left:2%;--orbit-index:4}
+.ivy-orbit-node-6{top:27%;left:2%;--orbit-index:5}
+.ivy-orbit-node-number{font-size:10px;letter-spacing:.17em;color:#c77a73;font-weight:700}
+.ivy-orbit-node-title{font:clamp(13px,1.25vw,16px)/1.22 Georgia,serif;color:#302925}
+.ivy-orbit-node-indicator{font-size:8px;letter-spacing:.16em;color:#a58a7c;display:flex;justify-content:space-between;align-items:center}
+.ivy-orbit-node-indicator b{font-size:14px;color:#d77b75}
+.ivy-orbit-detail{padding:clamp(23px,3vw,38px);border:1px solid #ffffff;border-radius:20px;background:linear-gradient(145deg,#fffefa,#f0e4db);box-shadow:0 25px 55px rgba(73,53,47,.12),inset 0 1px #fff;position:relative;overflow:hidden;min-height:340px}
+.ivy-orbit-detail:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-85px;top:-85px;background:radial-gradient(circle,#eb777738,transparent 70%);pointer-events:none}
+.ivy-orbit-detail-heading>span{font-size:9px;letter-spacing:.17em;color:#bb716b}
+.ivy-orbit-detail h3{font:clamp(24px,2.6vw,34px)/1.12 Georgia,serif;color:#302925;margin:15px 0}
+.ivy-orbit-detail>p{font-size:14px;line-height:1.85;color:#71655e;position:relative}
+.ivy-orbit-detail-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.ivy-orbit-detail-tags span{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border-radius:999px;background:#f5e9e1;border:1px solid #e9d8ce;color:#65564d;font-size:11px}
+.ivy-orbit-detail-tags i{font-style:normal;color:#c97872}
+.ivy-orbit-package-price{font:28px Georgia,serif;color:#bd6f68;margin-top:20px}.ivy-orbit-package-price span{font:12px sans-serif;color:#81756d}
+.ivy-orbit-detail-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid #e5d7ce;margin-top:25px;padding-top:17px}
+.ivy-orbit-detail-controls>span{font-size:10px;color:#8b7b71;line-height:1.5}
+.ivy-orbit-detail-controls>div{display:flex;gap:8px;flex-shrink:0}
+.ivy-orbit-detail-controls button{width:37px;height:37px;border-radius:50%;border:1px solid #e3c4b9;background:#fff8f3;color:#b96762;font-size:19px;cursor:pointer;transition:all .25s}
+.ivy-orbit-detail-controls button:hover{background:#EB7777;color:#242424;transform:translateY(-3px);box-shadow:0 7px 15px #c26e652b}
+@keyframes ivyOrbitSpin{to{transform:rotate(360deg)}}
+@keyframes ivyNodePulse{0%,12%,100%{box-shadow:0 13px 28px rgba(53,38,31,.13),inset 0 1px 0 #fff;border-color:rgba(255,255,255,.75)}5%,8%{box-shadow:0 0 0 3px rgba(235,119,119,.17),0 18px 38px rgba(100,55,48,.22),0 0 28px rgba(235,119,119,.2),inset 0 1px #fff;border-color:#EB7777;background:linear-gradient(145deg,#fffefa,#f9e2dc)}}
+@media(max-width:900px){.ivy-service-orbit{grid-template-columns:1fr;gap:22px}.ivy-orbit-stage{max-width:620px}.ivy-orbit-detail{max-width:620px;width:100%;margin:0 auto;min-height:0}}
+@media(max-width:560px){.ivy-orbit-stage{max-width:390px;min-height:440px;aspect-ratio:auto}.ivy-orbit-ring-outer{inset:5% 2%}.ivy-orbit-ring-inner{inset:20% 12%}.ivy-orbit-core{width:42%;padding:10px}.ivy-orbit-core-kicker{font-size:7px}.ivy-orbit-core strong{font-size:18px;margin:8px 0}.ivy-orbit-core-caption{font-size:8px}.ivy-orbit-node{width:39%;min-height:82px;padding:10px;border-radius:12px;gap:5px}.ivy-orbit-node-title{font-size:12px}.ivy-orbit-node-indicator{font-size:7px}.ivy-orbit-node-1{top:3%}.ivy-orbit-node-2{top:27%;right:0}.ivy-orbit-node-3{bottom:20%;right:0}.ivy-orbit-node-4{bottom:3%}.ivy-orbit-node-5{bottom:20%;left:0}.ivy-orbit-node-6{top:27%;left:0}.ivy-orbit-detail{padding:23px 19px}.ivy-orbit-detail-controls>span{max-width:180px}}
+@media(prefers-reduced-motion:reduce){.ivy-orbit-ring-outer,.ivy-orbit-ring-inner,.ivy-orbit-sweep,.ivy-orbit-node{animation:none!important}.ivy-orbit-node:hover,.ivy-orbit-node.is-active{transform:none}}
