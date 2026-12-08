@@ -203,7 +203,8 @@ export default function Home() {
         </Link>
         <div className="ivy-nav-links">
           <Link href="#about">About</Link>
-          <Link href="#services">What I do</Link>
+          <Link href="#services">Services</Link>
+          <Link href="#skills">Expertise</Link>
           <Link href="#experience">Experience</Link>
           <Link href="#work">Work samples</Link>
           <Link href="#testimonials">Testimonials</Link>
@@ -216,7 +217,7 @@ export default function Home() {
         <div className="ivy-hero-orbit ivy-orbit-two" />
         <div className="ivy-hero-copy">
           <div className="ivy-eyebrow"><span className="ivy-live-dot" /> AVAILABLE FOR THE RIGHT OPPORTUNITY</div>
-          <h1>Virtual Assistant<br /><em>Roofing Operations</em><br />&amp; Business Support.</h1>
+          <h1>Ivy Embone<br /><em>Virtual Assistant</em><br />&amp; Digital Support Specialist.</h1>
           <p className="ivy-hero-intro">
             Hi, I&apos;m <strong>Ivy</strong>, a Philippines-based Virtual Assistant and Web Developer supporting U.S. roofing teams and growing businesses. I help with administrative tasks, roofing operations coordination, CRM updates, website support, and lead generation.
           </p>
@@ -290,9 +291,23 @@ export default function Home() {
         <ClientServices services={services} />
       </section>
 
+
+      <section className="ivy-section ivy-skills" id="skills">
+        <div className="ivy-section-heading">
+          <div><div className="ivy-section-kicker">03 — SKILLS & EXPERTISE</div><h2>Practical skills.<br /><em>Thoughtful execution.</em></h2></div>
+          <p>A cross-functional skill set built through hands-on administrative, operations, client support, and digital work.</p>
+        </div>
+        <div className="ivy-skills-grid">
+          <article className="ivy-skill-panel"><span className="ivy-skill-index">01 / OPERATIONS</span><div className="ivy-skill-symbol">↗</div><h3>Administrative & Operations</h3><p>Executive assistance, scheduling, email and document coordination, client communication, follow-ups, and workflow organization.</p></article>
+          <article className="ivy-skill-panel"><span className="ivy-skill-index">02 / ROOFING</span><div className="ivy-skill-symbol">⌁</div><h3>Roofing & Construction Support</h3><p>Roofr measurements, estimates and proposals, job documentation, insurance-claim support, material orders, and crew coordination.</p></article>
+          <article className="ivy-skill-panel"><span className="ivy-skill-index">03 / SYSTEMS</span><div className="ivy-skill-symbol">◎</div><h3>CRM & Business Systems</h3><p>CRM updates, lead tracking, SOP development, process documentation, reporting, and workflow automation support.</p></article>
+          <article className="ivy-skill-panel"><span className="ivy-skill-index">04 / DIGITAL</span><div className="ivy-skill-symbol">✳</div><h3>Digital & Creative Support</h3><p>Website development and management, responsive layouts, graphic design, social media content, captions, and lead generation.</p></article>
+        </div>
+      </section>
+
       <section className="ivy-experience" id="experience">
         <div className="ivy-section ivy-experience-inner">
-          <div className="ivy-section-kicker">03 — EXPERIENCE & JOURNEY</div>
+          <div className="ivy-section-kicker">04 — EXPERIENCE & JOURNEY</div>
           <div className="ivy-experience-heading"><h2>Different teams.<br /><em>One steady approach.</em></h2><p>My background spans several industries, with a common thread: helping people stay organized and work move forward.</p></div>
           <div className="ivy-timeline">
             {experience.map((item, index) => (
@@ -308,7 +323,7 @@ export default function Home() {
 
       <section className="ivy-section ivy-work" id="work">
         <div className="ivy-section-heading">
-          <div><div className="ivy-section-kicker">04 — WHAT I WORK ON</div><h2>A closer look at<br /><em>the details.</em></h2></div>
+          <div><div className="ivy-section-kicker">05 — FEATURED WORK</div><h2>A closer look at<br /><em>the details.</em></h2></div>
           <p>A snapshot of the kinds of work I support. Client information is kept private, so these are service examples rather than confidential project files.</p>
         </div>
         <div className="ivy-project-grid">
@@ -323,7 +338,7 @@ export default function Home() {
 
       <section className="ivy-tools">
         <div className="ivy-section ivy-tools-inner">
-          <div><div className="ivy-section-kicker">05 — TOOLS I WORK WITH</div><h2>Comfortable with<br /><em>the tools behind the work.</em></h2></div>
+          <div><div className="ivy-section-kicker">06 — TOOLS & TECHNOLOGIES</div><h2>Comfortable with<br /><em>the tools behind the work.</em></h2></div>
           <div className="ivy-tool-cloud">{tools.map((tool, index) => <span key={tool.name} className={index % 4 === 0 ? "ivy-tool-featured" : ""}>{tool.icon ? <img src={`https://cdn.simpleicons.org/${tool.icon}`} alt="" aria-hidden="true" loading="lazy" /> : <span className="ivy-tool-monogram" aria-hidden="true">{tool.name.slice(0, 1)}</span>}<span className="ivy-tool-name">{tool.name}</span></span>)}</div>
         </div>
       </section>
