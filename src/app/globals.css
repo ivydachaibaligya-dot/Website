@@ -1753,3 +1753,108 @@ body{background:#090b0e!important;color:var(--ivy-copy)!important;overflow-x:hid
     padding:23px 22px 25px!important;
   }
 }
+
+/* ===== 3D EFFECTS & ANIMATIONS UPGRADE (content untouched) ===== */
+body {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+@keyframes float3d {
+  0%, 100% { transform: translateY(0) rotateX(0) rotateY(0); }
+  50% { transform: translateY(-12px) rotateX(2deg) rotateY(-1deg); }
+}
+
+@keyframes tiltGlow {
+  0% { box-shadow: 0 10px 30px rgba(235, 119, 119, 0.08); }
+  100% { box-shadow: 0 25px 60px rgba(235, 119, 119, 0.18), 0 0 40px rgba(235, 119, 119, 0.1); }
+}
+
+/* 3D hover for major cards */
+.ivy-service-card,
+.ivy-project-card,
+.ivy-testimonial-card,
+.ivy-discovery-card,
+.card-premium,
+.ivy-art-card {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+  will-change: transform;
+}
+
+.ivy-service-card:hover,
+.ivy-project-card:hover,
+.ivy-testimonial-card:hover,
+.ivy-discovery-card:hover,
+.card-premium:hover,
+.ivy-art-card:hover {
+  transform: translateY(-12px) rotateX(4deg) rotateY(-3deg) scale(1.02);
+  box-shadow: 0 30px 70px rgba(36, 36, 36, 0.15), 0 0 30px rgba(235, 119, 119, 0.12);
+}
+
+/* Subtle continuous float for hero art and key visuals */
+.ivy-hero-art,
+.ivy-art-card {
+  animation: float3d 6s ease-in-out infinite;
+}
+
+/* Depth on buttons */
+.btn-premium,
+a[href*="contact"],
+.ivy-nav a {
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.btn-premium:hover {
+  transform: translateY(-4px) rotateX(8deg);
+  box-shadow: 0 15px 35px rgba(235, 119, 119, 0.3);
+}
+
+/* Soft 3D entrance for sections */
+@keyframes rise3d {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotateX(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+.ivy-section,
+.ivy-hero {
+  animation: rise3d 1s ease-out both;
+}
+
+/* Ambient glow particles (pure CSS) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(235, 119, 119, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(217, 200, 184, 0.08) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: -1;
+  animation: float3d 20s ease-in-out infinite reverse;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .ivy-service-card:hover,
+  .ivy-project-card:hover,
+  .ivy-testimonial-card:hover,
+  .ivy-discovery-card:hover,
+  .card-premium:hover,
+  .ivy-art-card:hover,
+  .ivy-hero-art,
+  .ivy-art-card,
+  .ivy-section,
+  .ivy-hero,
+  body::before {
+    animation: none !important;
+    transform: none !important;
+  }
+}
