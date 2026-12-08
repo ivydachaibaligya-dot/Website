@@ -1627,3 +1627,13 @@ body{background:#090b0e!important;color:var(--ivy-copy)!important;overflow-x:hid
  .ivy-client-discovery .ivy-discovery-copy h3{font-size:25px}
  .ivy-client-discovery .ivy-discovery-copy p{font-size:14px;line-height:1.7}
 }
+
+
+/* Visibility safeguard: discovery section must never inherit the global scroll-hidden state */
+.ivy-client-discovery,
+.ivy-client-discovery.ivy-revealed{opacity:1!important;visibility:visible!important;transform:none!important}
+.ivy-client-discovery .ivy-section-heading,
+.ivy-client-discovery .ivy-discovery-grid{opacity:1!important;visibility:visible!important}
+.ivy-client-discovery .ivy-discovery-card{opacity:1;visibility:visible;animation:ivyDiscoveryEnter .85s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--card-index)*110ms)}
+@media(hover:none){.ivy-client-discovery .ivy-discovery-card{opacity:1;visibility:visible;animation:none}}
+@media(prefers-reduced-motion:reduce){.ivy-client-discovery,.ivy-client-discovery .ivy-discovery-card{opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important}}
