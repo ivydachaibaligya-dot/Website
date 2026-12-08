@@ -1637,3 +1637,31 @@ body{background:#090b0e!important;color:var(--ivy-copy)!important;overflow-x:hid
 .ivy-client-discovery .ivy-discovery-card{opacity:1;visibility:visible;animation:ivyDiscoveryEnter .85s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--card-index)*110ms)}
 @media(hover:none){.ivy-client-discovery .ivy-discovery-card{opacity:1;visibility:visible;animation:none}}
 @media(prefers-reduced-motion:reduce){.ivy-client-discovery,.ivy-client-discovery .ivy-discovery-card{opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important}}
+
+
+/* Final visibility fix for the Good to Know section */
+.ivy-client-discovery{
+  display:block!important;
+  position:relative!important;
+  min-height:1px!important;
+  height:auto!important;
+  overflow:visible!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+}
+.ivy-client-discovery .ivy-section-heading,
+.ivy-client-discovery .ivy-discovery-grid,
+.ivy-client-discovery .ivy-discovery-card,
+.ivy-client-discovery .ivy-discovery-card-inner,
+.ivy-client-discovery .ivy-discovery-copy,
+.ivy-client-discovery .ivy-discovery-copy h3,
+.ivy-client-discovery .ivy-discovery-copy p{
+  display:block;
+  opacity:1!important;
+  visibility:visible!important;
+}
+.ivy-client-discovery .ivy-discovery-grid{display:grid!important}
+.ivy-client-discovery .ivy-discovery-card{animation:none!important;transform:none!important;filter:none!important}
+.ivy-client-discovery .ivy-discovery-top{display:flex!important}
+.ivy-client-discovery .ivy-discovery-arrow{display:grid!important}
