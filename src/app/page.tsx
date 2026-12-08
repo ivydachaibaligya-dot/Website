@@ -297,11 +297,47 @@ export default function Home() {
           <div><div className="ivy-section-kicker">03 — SKILLS & EXPERTISE</div><h2>Practical skills.<br /><em>Thoughtful execution.</em></h2></div>
           <p>A cross-functional skill set built through hands-on administrative, operations, client support, and digital work.</p>
         </div>
+        <style jsx global>{`
+          @keyframes ivySkillSpotlight {
+            0%, 5% {
+              border-color: #e6aaa2;
+              box-shadow: 0 0 0 3px rgba(235,119,119,.13), 0 24px 48px rgba(73,53,47,.18), 0 0 30px rgba(235,119,119,.13), inset 0 1px #fff;
+              background: linear-gradient(145deg, #fffefa, #f9e2dc);
+            }
+            22%, 100% {
+              border-color: #ffffff;
+              box-shadow: 0 18px 38px #49352f12, inset 0 1px #fff;
+              background: linear-gradient(145deg, #fffefa, #f0e4db);
+            }
+          }
+          .ivy-skills-grid .ivy-skill-panel {
+            animation: ivySkillSpotlight 16s ease-in-out infinite;
+            transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s, border-color .35s, background .35s;
+            transform-style: preserve-3d;
+            will-change: transform, box-shadow;
+          }
+          .ivy-skills-grid .ivy-skill-panel-1 { animation-delay: 0s; }
+          .ivy-skills-grid .ivy-skill-panel-2 { animation-delay: -12s; }
+          .ivy-skills-grid .ivy-skill-panel-3 { animation-delay: -8s; }
+          .ivy-skills-grid .ivy-skill-panel-4 { animation-delay: -4s; }
+          .ivy-skills-grid .ivy-skill-panel:hover {
+            animation-play-state: paused;
+            transform: translateY(-13px) perspective(900px) rotateX(4deg) rotateY(-3deg) scale(1.035);
+            border-color: #e6aaa2;
+            background: linear-gradient(145deg, #fffefa, #f9e2dc);
+            box-shadow: 0 0 0 3px rgba(235,119,119,.16), 0 32px 58px rgba(73,53,47,.24), 0 0 32px rgba(235,119,119,.18), inset 0 1px #fff;
+            z-index: 4;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .ivy-skills-grid .ivy-skill-panel { animation: none !important; }
+            .ivy-skills-grid .ivy-skill-panel:hover { transform: none !important; }
+          }
+        `}</style>
         <div className="ivy-skills-grid">
-          <article className="ivy-skill-panel"><span className="ivy-skill-index">01 / OPERATIONS</span><div className="ivy-skill-symbol">↗</div><h3>Administrative & Operations</h3><p>Executive assistance, scheduling, email and document coordination, client communication, follow-ups, and workflow organization.</p></article>
-          <article className="ivy-skill-panel"><span className="ivy-skill-index">02 / ROOFING</span><div className="ivy-skill-symbol">⌁</div><h3>Roofing & Construction Support</h3><p>Roofr measurements, estimates and proposals, job documentation, insurance-claim support, material orders, and crew coordination.</p></article>
-          <article className="ivy-skill-panel"><span className="ivy-skill-index">03 / SYSTEMS</span><div className="ivy-skill-symbol">◎</div><h3>CRM & Business Systems</h3><p>CRM updates, lead tracking, SOP development, process documentation, reporting, and workflow automation support.</p></article>
-          <article className="ivy-skill-panel"><span className="ivy-skill-index">04 / DIGITAL</span><div className="ivy-skill-symbol">✳</div><h3>Digital & Creative Support</h3><p>Website development and management, responsive layouts, graphic design, social media content, captions, and lead generation.</p></article>
+          <article className="ivy-skill-panel ivy-skill-panel-1"><span className="ivy-skill-index">01 / OPERATIONS</span><div className="ivy-skill-symbol">↗</div><h3>Administrative & Operations</h3><p>Executive assistance, scheduling, email and document coordination, client communication, follow-ups, and workflow organization.</p></article>
+          <article className="ivy-skill-panel ivy-skill-panel-2"><span className="ivy-skill-index">02 / ROOFING</span><div className="ivy-skill-symbol">⌁</div><h3>Roofing & Construction Support</h3><p>Roofr measurements, estimates and proposals, job documentation, insurance-claim support, material orders, and crew coordination.</p></article>
+          <article className="ivy-skill-panel ivy-skill-panel-3"><span className="ivy-skill-index">03 / SYSTEMS</span><div className="ivy-skill-symbol">◎</div><h3>CRM & Business Systems</h3><p>CRM updates, lead tracking, SOP development, process documentation, reporting, and workflow automation support.</p></article>
+          <article className="ivy-skill-panel ivy-skill-panel-4"><span className="ivy-skill-index">04 / DIGITAL</span><div className="ivy-skill-symbol">✳</div><h3>Digital & Creative Support</h3><p>Website development and management, responsive layouts, graphic design, social media content, captions, and lead generation.</p></article>
         </div>
       </section>
 
