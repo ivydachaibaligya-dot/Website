@@ -877,16 +877,16 @@ p, span, div { font-family: var(--font-inter), sans-serif; }
    ========================================================== */
 :root {
   --background:#f3f3f1;
-  --foreground:#17191c;
-  --charcoal:#17191c;
+  --foreground:#FFFFFF;
+  --charcoal:#FFFFFF;
   --warm-ivory:#f3f3f1;
   --soft-beige:#c9cdd1;
   --coral-pink:#c9a39d;
   --accent:#c9a39d;
   --muted:#74797f;
 }
-body { background:#f3f3f1; color:#17191c; }
-.ivy-site { background:#f3f3f1; color:#17191c; overflow:hidden; }
+body { background:#f3f3f1; color:#FFFFFF; }
+.ivy-site { background:#f3f3f1; color:#FFFFFF; overflow:hidden; }
 .ivy-holiday-lights { display:none!important; }
 .ivy-nav {
   height:82px; padding:0 6vw;
@@ -899,13 +899,13 @@ body { background:#f3f3f1; color:#17191c; }
 .ivy-brand-mark {
   display:grid; place-items:center; width:40px; height:40px;
   border:1px solid rgba(220,224,228,.5); border-radius:50%;
-  color:#f4f3f0; background:linear-gradient(145deg,#34383d,#17191c);
+  color:#f4f3f0; background:linear-gradient(145deg,#34383d,#FFFFFF);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 22px #0005;
 }
 .ivy-brand small { color:#aeb3b8; letter-spacing:.16em; }
 .ivy-nav-links a { color:#c8cbd0; font-size:11px; letter-spacing:.08em; transition:color .25s; }
 .ivy-nav-links a:hover { color:#fff; }
-.ivy-nav-cta { color:#17191c; background:#e6e7e5; border:1px solid #f5f5f3; border-radius:2px; padding:13px 19px; letter-spacing:.06em; }
+.ivy-nav-cta { color:#FFFFFF; background:#e6e7e5; border:1px solid #f5f5f3; border-radius:2px; padding:13px 19px; letter-spacing:.06em; }
 .ivy-nav-cta:hover { background:#fff; transform:translateY(-2px); }
 .ivy-hero {
   position:relative; min-height:780px; padding:145px 8vw 105px;
@@ -914,7 +914,7 @@ body { background:#f3f3f1; color:#17191c; }
   background:
     radial-gradient(ellipse at 76% 42%,rgba(179,188,197,.15),transparent 38%),
     radial-gradient(ellipse at 15% 85%,rgba(112,119,128,.13),transparent 40%),
-    linear-gradient(125deg,#111316 0%,#1b1e22 55%,#292d32 100%);
+    linear-gradient(125deg,#FFFFFF 0%,#FFFFFF 55%,#292d32 100%);
 }
 .ivy-hero:before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.18; background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px); background-size:72px 72px; mask-image:linear-gradient(90deg,transparent,#000 55%,#000); }
 .ivy-hero-copy,.ivy-hero-art { position:relative; z-index:1; }
@@ -924,7 +924,7 @@ body { background:#f3f3f1; color:#17191c; }
 .ivy-hero h1 em { color:#bfc5ca; font-weight:400; }
 .ivy-hero-intro { max-width:570px; color:#c2c5c8; font-size:15px; line-height:1.95; }
 .ivy-hero-intro strong { color:#fff; }
-.ivy-button-dark { background:#e8e9e7; color:#17191c; border:1px solid #fff; border-radius:2px; box-shadow:0 12px 28px #0004; }
+.ivy-button-dark { background:#e8e9e7; color:#FFFFFF; border:1px solid #fff; border-radius:2px; box-shadow:0 12px 28px #0004; }
 .ivy-button-dark:hover { background:#fff; transform:translateY(-3px); box-shadow:0 18px 35px #0006; }
 .ivy-text-link { color:#d4d7da; }
 .ivy-hero-note { color:#aeb4ba; letter-spacing:.05em; }
@@ -940,7 +940,7 @@ body { background:#f3f3f1; color:#17191c; }
 .ivy-art-card {
   background:linear-gradient(145deg,rgba(247,247,245,.97),rgba(214,217,219,.91));
   border:1px solid rgba(255,255,255,.7); border-radius:4px;
-  color:#202328; box-shadow:0 35px 75px rgba(0,0,0,.35),inset 0 1px 0 #fff;
+  color:#FFFFFF; box-shadow:0 35px 75px rgba(0,0,0,.35),inset 0 1px 0 #fff;
   transform:rotate(-3deg); transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s;
 }
 .ivy-hero-art:hover .ivy-art-card { transform:rotate(-1deg) translateY(-8px); box-shadow:0 48px 90px #0007; }
@@ -958,7 +958,7 @@ body { background:#f3f3f1; color:#17191c; }
 .ivy-marquee b { color:#8c959c; }
 .ivy-section { padding:115px 8vw; }
 .ivy-section-kicker { color:#858c92; font-size:10px; letter-spacing:.22em; }
-.ivy-section h2,.ivy-experience-heading h2 { color:#1b1e22; font-size:clamp(39px,5vw,66px); letter-spacing:-.045em; }
+.ivy-section h2,.ivy-experience-heading h2 { color:#FFFFFF; font-size:clamp(39px,5vw,66px); letter-spacing:-.045em; }
 .ivy-section h2 em,.ivy-experience-heading h2 em { color:#858c92; }
 .ivy-about { background:#f3f3f1; }
 .ivy-about-copy { color:#5e646a; }
@@ -1039,7 +1039,7 @@ body { background:#f3f3f1; color:#17191c; }
 .ivy-skill-panel p { margin:0; color:#737b81; font-size:13px; line-height:1.8; }
 .ivy-services#faq { background:#e6e8e7; }
 .ivy-testimonials {
-  background:radial-gradient(ellipse at 80% 10%,rgba(255,255,255,.12),transparent 36%),linear-gradient(135deg,#202429,#111316 70%,#2d3338);
+  background:radial-gradient(ellipse at 80% 10%,rgba(255,255,255,.12),transparent 36%),linear-gradient(135deg,#202429,#FFFFFF 70%,#2d3338);
   color:#f4f4f1;
 }
 .ivy-testimonials .ivy-section-kicker,.ivy-testimonials h2 { color:#f4f4f1; }
