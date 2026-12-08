@@ -1191,3 +1191,39 @@ body,.ivy-site{background:#F8F5F0;color:#242424}
 @media(max-width:900px){.ivy-service-orbit{grid-template-columns:1fr;gap:22px}.ivy-orbit-stage{max-width:620px}.ivy-orbit-detail{max-width:620px;width:100%;margin:0 auto;min-height:0}}
 @media(max-width:560px){.ivy-orbit-stage{max-width:390px;min-height:440px;aspect-ratio:auto}.ivy-orbit-ring-outer{inset:5% 2%}.ivy-orbit-ring-inner{inset:20% 12%}.ivy-orbit-core{width:42%;padding:10px}.ivy-orbit-core-kicker{font-size:7px}.ivy-orbit-core strong{font-size:18px;margin:8px 0}.ivy-orbit-core-caption{font-size:8px}.ivy-orbit-node{width:39%;min-height:82px;padding:10px;border-radius:12px;gap:5px}.ivy-orbit-node-title{font-size:12px}.ivy-orbit-node-indicator{font-size:7px}.ivy-orbit-node-1{top:3%}.ivy-orbit-node-2{top:27%;right:0}.ivy-orbit-node-3{bottom:20%;right:0}.ivy-orbit-node-4{bottom:3%}.ivy-orbit-node-5{bottom:20%;left:0}.ivy-orbit-node-6{top:27%;left:0}.ivy-orbit-detail{padding:23px 19px}.ivy-orbit-detail-controls>span{max-width:180px}}
 @media(prefers-reduced-motion:reduce){.ivy-orbit-ring-outer,.ivy-orbit-ring-inner,.ivy-orbit-sweep,.ivy-orbit-node{animation:none!important}.ivy-orbit-node:hover,.ivy-orbit-node.is-active{transform:none}}
+
+
+/* True continuous orbit: move each service card around the centre, not just the rings. */
+.ivy-orbit-stage{--orbit-radius:clamp(155px,28vw,220px);overflow:visible}
+.ivy-orbit-position{position:absolute;inset:0;z-index:3;pointer-events:none;animation:ivyServiceOrbit 48s linear infinite;animation-delay:calc(var(--orbit-index)*-8s);transform-origin:50% 50%}
+.ivy-orbit-position-0{--orbit-index:0}
+.ivy-orbit-position-1{--orbit-index:1}
+.ivy-orbit-position-2{--orbit-index:2}
+.ivy-orbit-position-3{--orbit-index:3}
+.ivy-orbit-position-4{--orbit-index:4}
+.ivy-orbit-position-5{--orbit-index:5}
+.ivy-orbit-node{position:absolute;top:50%;left:50%;width:clamp(145px,23%,190px);min-height:108px;pointer-events:auto;transform:translate(-50%,-50%) translateY(calc(-1 * var(--orbit-radius)));animation:ivyServiceCounterOrbit 48s linear infinite;animation-delay:calc(var(--orbit-index)*-8s)}
+.ivy-orbit-node:hover,.ivy-orbit-node.is-active{transform:translate(-50%,-50%) translateY(calc(-1 * var(--orbit-radius))) scale(1.055)}
+.ivy-orbit-position:hover{z-index:5}
+.ivy-orbit-stage.is-paused .ivy-orbit-position,
+.ivy-orbit-stage.is-paused .ivy-orbit-node,
+.ivy-orbit-stage:hover .ivy-orbit-position,
+.ivy-orbit-stage:hover .ivy-orbit-node{animation-play-state:paused}
+@keyframes ivyServiceOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes ivyServiceCounterOrbit{from{transform:translate(-50%,-50%) translateY(calc(-1 * var(--orbit-radius))) rotate(0deg)}to{transform:translate(-50%,-50%) translateY(calc(-1 * var(--orbit-radius))) rotate(-360deg)}}
+@media(max-width:560px){
+  .ivy-orbit-stage{--orbit-radius:clamp(145px,39vw,170px);min-height:440px}
+  .ivy-orbit-node{width:39%;min-height:82px;padding:10px;border-radius:12px;gap:5px}
+  .ivy-orbit-node-title{font-size:12px}
+  .ivy-orbit-node-indicator{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ivy-orbit-position,.ivy-orbit-node{animation:none!important}
+  .ivy-orbit-position-0{transform:rotate(0deg)}
+  .ivy-orbit-position-1{transform:rotate(60deg)}
+  .ivy-orbit-position-2{transform:rotate(120deg)}
+  .ivy-orbit-position-3{transform:rotate(180deg)}
+  .ivy-orbit-position-4{transform:rotate(240deg)}
+  .ivy-orbit-position-5{transform:rotate(300deg)}
+  .ivy-orbit-node{transform:translate(-50%,-50%) translateY(calc(-1 * var(--orbit-radius))) rotate(calc(-1 * var(--orbit-index) * 60deg))}
+}
