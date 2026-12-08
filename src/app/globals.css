@@ -1125,3 +1125,19 @@ body,.ivy-site{background:#F8F5F0;color:#242424}
 .ivy-skill-panel:after,.ivy-service-card:after,.ivy-project-card:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,#ffffff85,transparent 35%,transparent 68%,#ffffff25);opacity:.5}
 @media(max-width:700px){.ivy-nav{background:rgba(36,36,36,.97)}.ivy-hero{background:radial-gradient(ellipse at 80% 40%,#eb777733,transparent 38%),linear-gradient(135deg,#242424,#453b38)}}
 @media(prefers-reduced-motion:reduce){.ivy-float,.ivy-art-card{animation:none!important}.ivy-skill-panel:hover,.ivy-service-card:hover,.ivy-project-card:hover{transform:none!important}}
+
+/* Fix Experience section contrast: keep inner wrapper transparent over dark section */
+.ivy-experience { background:radial-gradient(ellipse at 85% 10%,#694a40,transparent 34%),linear-gradient(135deg,#242424,#3b2d29) !important; color:#F8F5F0 !important; }
+.ivy-experience .ivy-experience-inner { background:transparent !important; color:#F8F5F0 !important; }
+.ivy-experience .ivy-experience-heading h2 { color:#fff8f2 !important; }
+.ivy-experience .ivy-experience-heading h2 em { color:#e99b91 !important; }
+.ivy-experience .ivy-experience-heading p { color:#e1d4cc !important; }
+.ivy-experience .ivy-timeline { border-color:#65534c !important; }
+.ivy-experience .ivy-timeline-item { border-color:#65534c !important; }
+.ivy-experience .ivy-timeline-index,
+.ivy-experience .ivy-timeline-main>span,
+.ivy-experience .ivy-timeline-symbol { color:#ef9991 !important; }
+.ivy-experience .ivy-timeline-main h3 { color:#fff8f2 !important; }
+.ivy-experience .ivy-timeline-main strong { color:#f0c8bc !important; }
+.ivy-experience .ivy-timeline-main p { color:#e0d4cc !important; }
+.ivy-experience .ivy-timeline-item:hover { background:linear-gradient(90deg,#ffffff12,transparent) !important; }
