@@ -1706,3 +1706,50 @@ body{background:#090b0e!important;color:var(--ivy-copy)!important;overflow-x:hid
     padding:23px 22px!important;
   }
 }
+
+
+/* Definitive card sizing: let every answer determine its card height */
+.ivy-client-discovery .ivy-discovery-grid{
+  align-items:stretch!important;
+  grid-auto-rows:auto!important;
+}
+.ivy-client-discovery .ivy-discovery-card,
+.ivy-client-discovery .ivy-discovery-card:nth-child(4),
+.ivy-client-discovery .ivy-discovery-card:nth-child(5){
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+.ivy-client-discovery .ivy-discovery-card-inner{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  gap:26px!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:25px 24px 28px!important;
+  overflow:visible!important;
+}
+.ivy-client-discovery .ivy-discovery-copy{
+  display:block!important;
+  padding-top:0!important;
+  min-height:0!important;
+}
+.ivy-client-discovery .ivy-discovery-copy h3{
+  margin:0 0 14px!important;
+}
+.ivy-client-discovery .ivy-discovery-copy p{
+  display:block!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  -webkit-line-clamp:unset!important;
+}
+@media(max-width:650px){
+  .ivy-client-discovery .ivy-discovery-card-inner{
+    gap:22px!important;
+    padding:23px 22px 25px!important;
+  }
+}
