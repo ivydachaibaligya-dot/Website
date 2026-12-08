@@ -1227,3 +1227,40 @@ body,.ivy-site{background:#F8F5F0;color:#242424}
   .ivy-orbit-position-5{transform:rotate(300deg)}
   .ivy-orbit-node{transform:translate(-50%,-50%) translateY(calc(-1 * var(--orbit-radius))) rotate(calc(-1 * var(--orbit-index) * 60deg))}
 }
+
+
+/* Skills card spotlight animation — kept in the global stylesheet so the Server Component page can build. */
+@keyframes ivySkillSpotlight {
+  0%, 5% {
+    border-color: #e6aaa2;
+    box-shadow: 0 0 0 3px rgba(235,119,119,.13), 0 24px 48px rgba(73,53,47,.18), 0 0 30px rgba(235,119,119,.13), inset 0 1px #fff;
+    background: linear-gradient(145deg, #fffefa, #f9e2dc);
+  }
+  22%, 100% {
+    border-color: #ffffff;
+    box-shadow: 0 18px 38px #49352f12, inset 0 1px #fff;
+    background: linear-gradient(145deg, #fffefa, #f0e4db);
+  }
+}
+.ivy-skills-grid .ivy-skill-panel {
+  animation: ivySkillSpotlight 16s ease-in-out infinite;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s, border-color .35s, background .35s;
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+}
+.ivy-skills-grid .ivy-skill-panel-1 { animation-delay: 0s; }
+.ivy-skills-grid .ivy-skill-panel-2 { animation-delay: -12s; }
+.ivy-skills-grid .ivy-skill-panel-3 { animation-delay: -8s; }
+.ivy-skills-grid .ivy-skill-panel-4 { animation-delay: -4s; }
+.ivy-skills-grid .ivy-skill-panel:hover {
+  animation-play-state: paused;
+  transform: translateY(-13px) perspective(900px) rotateX(4deg) rotateY(-3deg) scale(1.035);
+  border-color: #e6aaa2;
+  background: linear-gradient(145deg, #fffefa, #f9e2dc);
+  box-shadow: 0 0 0 3px rgba(235,119,119,.16), 0 32px 58px rgba(73,53,47,.24), 0 0 32px rgba(235,119,119,.18), inset 0 1px #fff;
+  z-index: 4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ivy-skills-grid .ivy-skill-panel { animation: none !important; }
+  .ivy-skills-grid .ivy-skill-panel:hover { transform: none !important; }
+}
