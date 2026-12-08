@@ -1,5 +1,7 @@
 "use client";
 
+import type { CSSProperties, PointerEvent } from "react";
+
 const questions = [
   {
     number: "01",
@@ -29,7 +31,7 @@ const questions = [
 ];
 
 export default function ClientDiscoverySection() {
-  function trackPointer(event: React.PointerEvent<HTMLElement>) {
+  function trackPointer(event: PointerEvent<HTMLElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
     event.currentTarget.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
     event.currentTarget.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`);
@@ -54,7 +56,7 @@ export default function ClientDiscoverySection() {
               event.currentTarget.style.setProperty("--pointer-x", "50%");
               event.currentTarget.style.setProperty("--pointer-y", "50%");
             }}
-            style={{ "--card-index": index } as React.CSSProperties}
+            style={{ "--card-index": index } as CSSProperties}
           >
             <div className="ivy-discovery-card-inner">
               <div className="ivy-discovery-top">
